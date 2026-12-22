@@ -76,7 +76,7 @@ def grade_global(x):
     return np.clip(x + g * (0.4 + 0.6 * (1 - lum(x)[..., None])), 0, 1)
 
 def frames():
-    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", "fps=30", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", "fps=30,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     with open(alpha_path, "rb") as af:
         i = 0
         while (buf := dec.stdout.read(W * H * 3)) and (ab := af.read(W * H)):

@@ -7,7 +7,7 @@
 set -euo pipefail
 src=$1 plate=$2 out=$3
 here=$(cd "$(dirname "$0")" && pwd)
-work=${WORK_DIR:-build}; mkdir -p "$work"
+mkdir -p "${WORK_DIR:=build}"; work=$(mktemp -d "$WORK_DIR/run.XXXXXX")   # per-run dir: concurrent builds never share intermediates
 START=6.6 END=62.4 PRICE=43.8          # source-video seconds: trim points and price reveal
 dur=$(python3 -c "print(round($END-$START,2))")
 

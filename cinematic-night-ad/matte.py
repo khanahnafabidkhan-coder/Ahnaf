@@ -8,7 +8,7 @@ W, H = 720, 1280
 torch.set_num_threads(18)
 net = MattingNetwork(variant).eval()
 net.load_state_dict(torch.load(ckpt, map_location="cpu"))
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", "fps=30", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-vf", "fps=30,scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 rec, n = [None] * 4, 0
 with open(out, "wb") as f, torch.inference_mode():
     while buf := dec.stdout.read(W * H * 3):
